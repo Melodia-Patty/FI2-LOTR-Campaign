@@ -6142,6 +6142,7 @@
     <h2 class="event-scoreboard-title">Event Scoreboard</h2>
   </div>
   <div id="eventScoreboardTable" class="scoreboard-scroll" aria-live="polite"></div>
+  <div id="eventScoreboardMore" class="scoreboard-more"></div>
   <details class="campaign-history-wrap" id="campaignHistoryPanel">
     <summary class="campaign-history-summary">
       <span class="section-title-inline">Campaign History</span>
@@ -7896,11 +7897,15 @@ renderGlobalCampaignHistory();
 
 const eventScoreboardData = [
 ];
+const eventScoreboardPreviewCount = 5;
+let eventScoreboardExpanded = false;
 
 function renderEventScoreboard() {
   const target = document.getElementById('eventScoreboardTable');
   if (!target) return;
-  const rows = Array.isArray(eventScoreboardData) ? eventScoreboardData : [];
+  const moreWrap = document.getElementById('eventScoreboardMore');
+  const allRows = Array.isArray(eventScoreboardData) ? eventScoreboardData : [];
+  const rows = eventScoreboardExpanded ? allRows : allRows.slice(0, eventScoreboardPreviewCount);
   const value = (player, key) => {
     const v = player?.[key];
     return v === undefined || v === null || v === '' ? '-' : escapeHtml(v);
@@ -7916,8 +7921,22 @@ function renderEventScoreboard() {
         <td>${value(player, 'topPoints') !== '-' ? value(player, 'topPoints') : (value(player, 'top_points') !== '-' ? value(player, 'top_points') : value(player, 'top points'))}</td>
         <td>${value(player, 'waves')}</td>
         <td>${value(player, 'wins')}</td>
-      </tr>`).join('') : '<tr><td class="scoreboard-empty" colspan="7">The first battles are coming soon!</td></tr>'}</tbody>
+      </tr>`).join('') : '<tr><td class="scoreboard-empty" colspan="7">The first events are coming soon!</td></tr>'}</tbody>
     </table>`;
+  if (!moreWrap) return;
+  if (allRows.length > eventScoreboardPreviewCount) {
+    moreWrap.innerHTML = `<button class="history-more-btn" id="scoreboardMoreBtn" type="button" aria-expanded="${eventScoreboardExpanded}">${eventScoreboardExpanded ? 'Show Less' : 'Show More'}</button>`;
+    const moreBtn = document.getElementById('scoreboardMoreBtn');
+    if (moreBtn) {
+      moreBtn.addEventListener('click', () => {
+        eventScoreboardExpanded = !eventScoreboardExpanded;
+        renderEventScoreboard();
+      });
+    }
+  } else {
+    eventScoreboardExpanded = false;
+    moreWrap.innerHTML = '';
+  }
 }
 renderEventScoreboard();
 
