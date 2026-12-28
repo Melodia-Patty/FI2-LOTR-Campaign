@@ -657,7 +657,7 @@
   .history-date {
     color: var(--gold);
     font-family: var(--font-ui);
-    font-size: 14px;
+    font-size: 12px;
     letter-spacing: 0.05em;
     text-transform: uppercase;
     font-weight: 600;
@@ -666,15 +666,15 @@
   .history-title {
     color: var(--ink);
     font-family: var(--font-ui);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
     margin-top: 2px;
   }
 
   .history-desc {
     color: var(--ink-soft);
-    font-size: 14px;
-    line-height: 1.45;
+    font-size: 13px;
+    line-height: 1.4;
     margin-top: 2px;
   }
 
@@ -753,12 +753,11 @@
     border-bottom: 1px solid rgba(90,71,37,0.26);
     border-radius: 5px;
     cursor: pointer;
-    transition: background 0.18s ease, transform 0.18s ease;
+    transition: background 0.18s ease;
   }
 
   .campaign-entry:hover {
     background: rgba(209,169,60,0.075);
-    transform: translateX(2px);
   }
 
   .campaign-entry:last-child { border-bottom: none; }
@@ -797,14 +796,14 @@
   .campaign-entry-title {
     color: #fff;
     font-family: var(--font-ui);
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 700;
   }
 
   .campaign-entry-text {
     color: var(--ink-soft);
-    font-size: 16px;
-    line-height: 1.45;
+    font-size: 13px;
+    line-height: 1.4;
     margin-top: 2px;
   }
 
@@ -1103,7 +1102,8 @@
     box-shadow: inset 0 0 18px rgba(0,0,0,0.35), 0 4px 14px rgba(0,0,0,0.35);
   }
   .upgrade-stat.is-reinforce { --acc: 96,156,232; }
-  .upgrade-stat.is-luck { --acc: 98,196,116; }
+  .upgrade-stat.is-luck { --acc: 204,62,62; }
+  .upgrade-stat.is-luck .upgrade-stat-icon { color: #e05a5a; }
   .upgrade-stat::before {
     content: '';
     position: absolute;
@@ -1565,14 +1565,28 @@
   .event-scoreboard-header { margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px solid var(--border); }
   .event-scoreboard-title { margin: 0; color: var(--gold); font: 600 18px var(--font-display); letter-spacing: .1em; text-transform: uppercase; }
   .scoreboard-scroll { width: 100%; overflow-x: auto; scrollbar-width: thin; scrollbar-color: rgba(217,184,95,.55) rgba(0,0,0,.28); }
-  .scoreboard-table { width: 100%; min-width: 640px; border-collapse: separate; border-spacing: 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .scoreboard-table { width: 100%; min-width: 440px; border-collapse: separate; border-spacing: 0; font-size: 14px; font-variant-numeric: tabular-nums; }
   .scoreboard-table th { padding: 10px 12px; text-align: right; color: var(--gold); background: rgba(217,184,95,.075); border-bottom: 1px solid rgba(217,184,95,.35); font: 600 11px var(--font-ui); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
   .scoreboard-table th:first-child, .scoreboard-table td:first-child { text-align: left; }
+  .scoreboard-table th:not(:first-child), .scoreboard-table td:not(:first-child) { text-align: center; }
   .scoreboard-table td { padding: 10px 12px; text-align: right; border-bottom: 1px solid rgba(126,99,48,.26); color: var(--ink-soft); white-space: nowrap; }
   .scoreboard-table tbody tr:nth-child(odd) td { background: rgba(255,255,255,.018); }
   .scoreboard-table tbody tr:hover td { background: rgba(217,184,95,.06); }
   .scoreboard-table .scoreboard-player { color: var(--ink); font-weight: 700; }
   .scoreboard-table .scoreboard-empty { padding: 22px 12px; color: var(--ink-soft); text-align: center; font-style: italic; }
+  .scoreboard-dropdown { margin-top: 12px; }
+  .scoreboard-dropdown-summary {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 13px; border: 1px solid rgba(135,105,50,.48);
+    background: rgba(217,184,95,.055); color: var(--ink);
+    cursor: pointer; list-style: none; font: 600 13px var(--font-ui);
+    letter-spacing: .06em; text-transform: uppercase;
+  }
+  .scoreboard-dropdown-summary::-webkit-details-marker { display: none; }
+  .scoreboard-dropdown-summary::after { content: '⌄'; color: var(--gold); font-size: 17px; transition: transform .2s ease; }
+  .scoreboard-dropdown[open] > .scoreboard-dropdown-summary::after { transform: rotate(180deg); }
+  .scoreboard-dropdown[open] #eventScoreboardTable { padding-top: 10px; }
+  .scoreboard-note { padding: 9px 2px 0; color: var(--ink-soft); font-size: 12px; font-style: italic; }
 
   .event-scoreboard-wrap > .campaign-history-wrap {
     max-width: none;
@@ -1585,7 +1599,7 @@
     overflow: visible;
   }
   .event-scoreboard-wrap > .campaign-history-wrap > .campaign-history-summary {
-    padding: 10px 2px 3px;
+    padding: 10px 13px 3px 2px;
     gap: 8px;
   }
   .event-scoreboard-wrap .section-title-inline { font-size: 12px; letter-spacing: .07em; }
@@ -1596,7 +1610,7 @@
     .campaign-modifiers-wrap { margin-left: 0; margin-right: 0; padding: 13px 11px 14px; }
     .campaign-modifiers-grid > .modifier-column + .modifier-column { border-left: 0; padding-left: 0; border-top: 1px solid rgba(126,99,48,0.38); padding-top: 13px; }
     .event-scoreboard-wrap { margin-left: 12px; margin-right: 12px; padding: 15px 12px 17px; }
-    .event-scoreboard-wrap > .campaign-history-wrap > .campaign-history-summary { padding-left: 0; padding-right: 0; }
+    .event-scoreboard-wrap > .campaign-history-wrap > .campaign-history-summary { padding-left: 0; padding-right: 13px; }
   }
   @media (max-width: 430px) {
     .campaign-modifiers-grid .champion-showcase { min-height: 0; grid-template-columns: 1fr; }
@@ -6011,11 +6025,11 @@
 
   <div class="next-event-card">
     <div class="next-event-info">
-      <div class="next-event-map-name" id="nextEventName">Siege of Osgiliath</div>
+      <div class="next-event-map-name" id="nextEventName">Battle of Mirkwood</div>
       <div class="countdown-box" id="countdownBox">⏳ Calculating countdown...</div>
       <ul class="next-event-details">
-        <li><strong>Date:</strong> <span id="localEventTime">Sunday, 27.12.2026</span></li>
-        <li><strong>About:</strong> <span id="nextEventAbout">The Shadow of Mordor has long been gathering over the realms of the Free Peoples. Now, Sauron moves openly, and the lands of the West stand on the brink of a great war. On 20 June, T.A. 3018, the armies of Mordor launch a great assault upon Osgiliath, the ancient capital of Gondor and a vital stronghold spanning the River Anduin. Boromir and Faramir, sons of Steward Denethor, stand alongside Gondor's defenders against the invading host. The great battle has begun. The War of the Ring is upon Middle-earth!</span></li>
+        <li><strong>Date:</strong> <span id="localEventTime">Sunday, January 3, 2027 at 19:00 CET</span></li>
+        <li><strong>About:</strong> <span id="nextEventAbout">On the very same day the armies of Mordor strike in the South at Osgiliath, the host of the Sauron launches a fierce and simultaneous assault upon the halls of King Thranduil. The shadow of Dol Guldur has long been spreading beneath the boughs of Greenwood the Great, twisting the forest into the dark and perilous Mirkwood. Now, the Enemy's power grows unchecked, and the realm of the Wood Elves stands in mortal peril. Unfortunately, amid the confusion, Gollum also escaped from the Elves' captivity that same day. A smaller bonus event will also take place during the week.</span></li>
       </ul>
       <p class="next-event-cta">Join <a href="https://discord.gg/TDrVMNd9Xj" target="_blank" rel="noopener">Discord</a> to decide on our actions and on what we should buy in the shop next! Every decision matters, and every slain orc brings us closer to victory!</p>
     </div>
@@ -6037,21 +6051,21 @@
       <span class="upgrade-stat-icon">🪙</span>
       <div class="upgrade-stat-text">
         <div class="upgrade-stat-label">Campaign Coins<span class="stat-info" tabindex="0" data-tip="Campaign Coins allow the team to purchase upgrades for future events">ⓘ</span></div>
-        <div class="upgrade-stat-value" contenteditable="false">0</div>
+        <div class="upgrade-stat-value" contenteditable="false">10,051</div>
       </div>
     </div>
     <div class="upgrade-stat is-reinforce">
       <span class="upgrade-stat-icon">🛡️</span>
       <div class="upgrade-stat-text">
         <div class="upgrade-stat-label">Available Reinforce<span class="stat-info" tabindex="0" data-tip="Reinforce respawns fallen players. Crucial during this series!">ⓘ</span></div>
-        <div class="upgrade-stat-value" contenteditable="false">1</div>
+        <div class="upgrade-stat-value" contenteditable="false">0</div>
       </div>
     </div>
     <div class="upgrade-stat is-luck">
-      <span class="upgrade-stat-icon">🍀</span>
+      <span class="upgrade-stat-icon">☘</span>
       <div class="upgrade-stat-text">
         <div class="upgrade-stat-label">Luck<span class="stat-info" tabindex="0" data-tip="Luck influences the outcome of RNG events and reduces the bonuses of enemy invasions">ⓘ</span></div>
-        <div class="upgrade-stat-value" contenteditable="false">+0%</div>
+        <div class="upgrade-stat-value" contenteditable="false">-10%</div>
       </div>
     </div>
   </div>
@@ -6114,7 +6128,7 @@
     <div class="summary-card" data-summary-section="upgrades">
       <div class="summary-items">
         <div class="summary-item locked"><div><div class="summary-item-title" contenteditable="false">Economy Upgrades</div><div class="summary-item-text" contenteditable="false">Randomly improves one of four gold bonuses: gold earned between waves, unit refunds, kill rewards, or the per-kill wallet limit for&nbsp;/&#8288;givemoney</div></div><div class="summary-item-value" contenteditable="false">5,000 Coins</div></div>
-        <div class="summary-item locked"><div><div class="summary-item-title" contenteditable="false">Troop Upgrades</div><div class="summary-item-text" contenteditable="false">Improves our guaranteed armor tier, unlocks additional units for in-game use, strengthens allied bots’ equipment, and increases their numbers</div></div><div class="summary-item-value" contenteditable="false">5,000 Coins</div></div>
+        <div class="summary-item locked"><div><div class="summary-item-title" contenteditable="false">Troop Upgrades</div><div class="summary-item-text" contenteditable="false">Improves our guaranteed armor tier, unlocks additional units and champions for in-game use, strengthens allied bots’ equipment, and increases their numbers</div></div><div class="summary-item-value" contenteditable="false">5,000 Coins</div></div>
         <div class="summary-item locked"><div><div class="summary-item-title" contenteditable="false">Melee Weapon Upgrades</div><div class="summary-item-text" contenteditable="false">Increases the damage dealt by our melee weapons and strengthens our shields</div></div><div class="summary-item-value" contenteditable="false">5,000 Coins</div></div>
         <div class="summary-item locked"><div><div class="summary-item-title" contenteditable="false">Ranged Weapon Upgrades</div><div class="summary-item-text" contenteditable="false">Improves ranged weapon damage and precision, and increases crossbow reload speed</div></div><div class="summary-item-value" contenteditable="false">5,000 Coins</div></div>
         <div class="summary-item locked"><div><div class="summary-item-title" contenteditable="false">Legendary Chest Upgrades</div><div class="summary-item-text" contenteditable="false">Strengthens legendary chest buffs and raises the chance of unlocking Multihit and Piercing on weapons purchased from chests</div></div><div class="summary-item-value" contenteditable="false">5,000 Coins</div></div>
@@ -6141,8 +6155,11 @@
   <div class="event-scoreboard-header">
     <h2 class="event-scoreboard-title">Event Scoreboard</h2>
   </div>
-  <div id="eventScoreboardTable" class="scoreboard-scroll" aria-live="polite"></div>
-  <div id="eventScoreboardMore" class="scoreboard-more"></div>
+  <details class="scoreboard-dropdown">
+    <summary class="scoreboard-dropdown-summary" id="scoreboardDropdownSummary">Player Statistics</summary>
+    <div class="scoreboard-note">Stats from the Osgiliath map</div>
+    <div id="eventScoreboardTable" class="scoreboard-scroll" aria-live="polite"></div>
+  </details>
   <details class="campaign-history-wrap" id="campaignHistoryPanel">
     <summary class="campaign-history-summary">
       <span class="section-title-inline">Campaign History</span>
@@ -6614,7 +6631,7 @@ const locations = [
   { name: 'Erebor', x: 1355, y: 195, owner: 'dwarves', eventDate: 'To Be Announced', lore: "Erebor, the Lonely Mountain, was founded by Thráin I after the fall of Khazad-dûm. It became one of the greatest kingdoms of Durin's Folk, renowned for its rich mines, masterful craftsmanship and immense treasures. Its halls were lost when the dragon Smaug descended upon the Mountain, driving the Dwarves into exile and laying waste to nearby Dale. Reclaimed through the quest of Thorin Oakenshield and his companions, the Kingdom under the Mountain was restored under Dáin Ironfoot after the Battle of Five Armies. Since then, Erebor and the rebuilt Dale have prospered together.", factions: ['Dwarves'], topPlayers: [], screenshots: [], history: [] },
   { name: 'Gundabad', x: 1025, y: 180, owner: 'mordor', eventDate: 'To Be Announced', lore: "Mount Gundabad is held by Orcs, though the Dwarves remember it as the place where Durin the Deathless first awoke. The stronghold has long sent threats into the northern mountains, in an earlier age, Bolg led a great host from Gundabad toward Erebor, only to be defeated in the Battle of Five Armies.", factions: ['Mordor'], topPlayers: [], screenshots: [], history: [] },
   { name: 'Esgaroth', x: 1307, y: 288, owner: 'dale', eventDate: 'To Be Announced', lore: "Esgaroth, also known as Lake-town, is a prosperous settlement of the Lake-men, built upon wooden platforms above the waters of the Long Lake. Its people have long prospered through fishing and trade, carrying goods between the Woodland Realm, Dale and the Dwarven kingdom beneath Erebor. Though the old town was destroyed by Smaug, it was rebuilt farther north after the dragon's death, larger and wealthier than before.", factions: ['Dale'], topPlayers: [], screenshots: [], history: [] },
-  { name: 'Mirkwood', x: 1164, y: 339, owner: 'elves', eventDate: 'To Be Announced', lore: "Mirkwood is a vast forest, once known as Greenwood the Great. Since the coming of the Necromancer to Dol Guldur in its southern reaches, a dark shadow has spread throughout the woods, making its tangled paths perilous and its depths home to great spiders and other creatures of darkness. In the north, King Thranduil rules the Woodland Realm from his halls beneath the forest, where the Silvan Elves have long kept their secluded kingdom among the ancient trees.", factions: ['Elves'], topPlayers: [], screenshots: [], history: [] },
+  { name: 'Mirkwood', x: 1164, y: 339, owner: 'elves', eventDate: 'Sunday, 03.01.2027', eventDateISO: '2027-01-03T18:00:00.000Z', eventDateLabel: 'Sunday, 03.01.2027', eventDisplayName: 'Battle of Mirkwood', eventPreviewBase: 'mirkwood', eventAbout: "On the very same day the armies of Mordor strike in the South at Osgiliath, the host of the Sauron launches a fierce and simultaneous assault upon the halls of King Thranduil. The shadow of Dol Guldur has long been spreading beneath the boughs of Greenwood the Great, twisting the forest into the dark and perilous Mirkwood. Now, the Enemy's power grows unchecked, and the realm of the Wood Elves stands in mortal peril. Unfortunately, amid the confusion, Gollum also escaped from the Elves' captivity that same day. A smaller bonus event will also take place during the week.", isNext: true, lore: "Mirkwood is a vast forest, once known as Greenwood the Great. Since the coming of the Necromancer to Dol Guldur in its southern reaches, a dark shadow has spread throughout the woods, making its tangled paths perilous and its depths home to great spiders and other creatures of darkness. In the north, King Thranduil rules the Woodland Realm from his halls beneath the forest, where the Silvan Elves have long kept their secluded kingdom among the ancient trees.", factions: ['Elves'], topPlayers: [], screenshots: [], history: [], underSiege: true, attacksFrom: ['Dol Guldur'] },
   { name: 'Moria', x: 939, y: 486, owner: 'neutral', eventDate: 'To Be Announced', lore: "Moria, the ancient kingdom of Khazad-dûm, was once the pride of Durin’s Folk, its vast halls rich with mithril. Years ago, Balin, son of Fundin, led a company of Dwarves into the mountains to reclaim their ancestral home. At first, there was hope that the old kingdom might rise again, but no word has come from Balin or his companions for many years. Orcs and goblins haunt the deep places, but something older and far more dreadful may still lurk beneath the stone.", factions: [], topPlayers: [], screenshots: [], history: [] },
   { name: 'Lórien', x: 956, y: 576, owner: 'elves', eventDate: 'To Be Announced', lore: "Lothlórien, known as the Golden Wood, is an ancient realm of the Silvan Elves, lying between the Misty Mountains and the Great River Anduin. Its golden mallorn trees tower above the forest, their branches sheltering the dwellings of the Galadhrim. At its heart stands Caras Galadhon, the great woodland city of Galadriel and Celeborn, whose rule and the power of Nenya have preserved the realm's beauty against the passing of the ages.", factions: ['Elves'], topPlayers: [], screenshots: [], history: [] },
   { name: 'Dol Guldur', x: 1181, y: 497, owner: 'mordor', eventDate: 'To Be Announced', lore: "Dol Guldur is a dark fortress that crowns the hill in southern Mirkwood. Once an early dwelling of Oropher and his Silvan Elves, the hill fell under the shadow of Sauron, who established his stronghold here under the guise of the Necromancer. His growing power spread darkness throughout Greenwood the Great, turning the once-great forest into Mirkwood and driving its Elven inhabitants ever farther north. Though driven out by the White Council, Sauron later sent three of the Nazgûl to reclaim the fortress, which once again became a centre of his power in the North.", factions: ['Mordor'], topPlayers: [], screenshots: [], history: [] },
@@ -6630,8 +6647,8 @@ const locations = [
   { name: 'Amon Hen', x: 1167, y: 834, owner: 'gondor', eventDate: 'To Be Announced', lore: "The old stone steps lead through the trees to the ruined Seat of Seeing. Gondor’s kings once used this hill as a lookout, and the summit still looks out over the waters of Nen Hithoel and the falls of Rauros.", factions: ['Gondor'], topPlayers: [], screenshots: [], history: [] },
   { name: 'Nindalf', x: 1279, y: 845, owner: 'neutral', eventDate: 'To Be Announced', lore: "The Wetwang is a bleak stretch of marshland, filled with reed beds, muddy flats and hidden pools. Firm ground can give way without warning, and anyone who does not know the paths risks losing their way in the reeds and water.", factions: [], topPlayers: [], screenshots: [], history: [] },
   { name: 'Black Gate', x: 1427, y: 856, owner: 'mordor', eventDate: 'To Be Announced', lore: "The Morannon, or Black Gate, is the great northern entrance to Mordor, built by Sauron to seal the pass of Cirith Gorgor between the Ephel Dúath and the Ered Lithui. After his defeat in the War of the Last Alliance, Gondor raised two watchtowers, Carchost and Narchost, on either side of the pass, known together as the Towers of the Teeth. For centuries, they guarded the entrance to the Black Land, keeping watch over the remnants of Sauron's power. As Gondor's strength waned, its watch eventually failed, and the towers fell into the hands of Sauron's servants, becoming part of Mordor's defences once more.", factions: ['Mordor'], topPlayers: [], screenshots: [], history: [] },
-  { name: 'Osgiliath', x: 1360, y: 1034, owner: 'gondor', eventDate: 'Sunday, 27.12.2026', eventDateISO: '2026-12-27T18:00:00.000Z', eventDateLabel: 'Sunday, 27.12.2026', eventDisplayName: 'Siege of Osgiliath', eventPreviewBase: 'osgiliath', eventAbout: "The Shadow of Mordor has long been gathering over the realms of the Free Peoples. Now, Sauron moves openly, and the lands of the West stand on the brink of a great war. On 20 June, T.A. 3018, the armies of Mordor launch a great assault upon Osgiliath, the ancient capital of Gondor and a vital stronghold spanning the River Anduin. Boromir and Faramir, sons of Steward Denethor, stand alongside Gondor's defenders against the invading host. The great battle has begun. The War of the Ring is upon Middle-earth!", isNext: true, lore: "Osgiliath was once the proud capital of Gondor, but war and neglect have left its great halls broken and its avenues deserted. The Anduin divides the ruined city, and its crossings remain vital: whoever holds them can threaten the road to Minas Tirith itself.", factions: ['Gondor'], topPlayers: [], screenshots: [], history: [], underSiege: true, attacksFrom: ['Minas Morgul'] },
-  { name: 'Minas Tirith', x: 1285, y: 1054, owner: 'gondor', eventDate: 'To Be Announced', lore: "Minas Tirith climbs the Hill of Guard in seven tiers of white stone, with the Citadel standing high above the Pelennor. It is Gondor’s chief seat of power and its strongest shield against Mordor, but the dark gathering in the East leaves little room for complacency.", factions: ['Gondor'], topPlayers: [], screenshots: [], history: [] },
+  { name: 'Osgiliath', x: 1360, y: 1034, owner: 'mordor', eventDate: 'Sunday, 27.12.2026', eventDateLabel: 'Sunday, 27.12.2026', eventDisplayName: 'Siege of Osgiliath', eventPreviewBase: 'osgiliath', eventAbout: "The Shadow of Mordor has long been gathering over the realms of the Free Peoples. Now, Sauron moves openly, and the lands of the West stand on the brink of a great war. On 20 June, T.A. 3018, the armies of Mordor launch a great assault upon Osgiliath, the ancient capital of Gondor and a vital stronghold spanning the River Anduin. Boromir and Faramir, sons of Steward Denethor, stand alongside Gondor's defenders against the invading host. The great battle has begun. The War of the Ring is upon Middle-earth!", lore: "Osgiliath was once the proud capital of Gondor, but war and neglect have left its great halls broken and its avenues deserted. The Anduin divides the ruined city, and its crossings remain vital: whoever holds them can threaten the road to Minas Tirith itself.", factions: ['Mordor'], topPlayers: [], screenshots: [], history: [{ date: '27 December 2026', title: 'The Retreat to Minas Tirith', result: 'Wave 21', description: '- Mordor laid siege to Osgiliath. During Wave 21, the decision was made to retreat to Minas Tirith (60%), under the leadership of Faramir and Boromir.' }], underSiege: false },
+  { name: 'Minas Tirith', x: 1285, y: 1054, owner: 'mordor', eventDate: 'To Be Announced', lore: "Minas Tirith climbs the Hill of Guard in seven tiers of white stone, with the Citadel standing high above the Pelennor. It is Gondor’s chief seat of power and its strongest shield against Mordor, but the dark gathering in the East leaves little room for complacency.", factions: ['Mordor'], topPlayers: [], screenshots: [], history: [{ date: '27 December 2026', title: 'The Fall of Minas Tirith', result: 'Wave 33', description: '- After the retreat from Osgiliath to Minas Tirith, Mordor caught us off guard with a lightning-fast attack. We were defeated during Wave 33.' }] },
   { name: 'Minas Morgul', x: 1456, y: 1024, owner: 'mordor', eventDate: 'To Be Announced', lore: "Minas Morgul was once Minas Ithil, the fair Tower of the Moon, founded by Isildur to guard Gondor's eastern borders. Standing in a narrow valley beneath the Ephel Dúath, it watched over the passages leading into Mordor. Captured by the Nazgûl, the city was transformed into a stronghold of darkness and sorcery. Its once-white walls now gleam with a pale, corpse-like light, while the waters of the Morgulduin run poisoned through the valley below. From its gates, the servants of Sauron watch over the road leading west into Ithilien.", factions: ['Mordor'], topPlayers: [], screenshots: [], history: [] },
   { name: 'Mount Doom', x: 1575, y: 947, owner: 'mordor', eventDate: 'To Be Announced', lore: "Orodruin burns above the barren plateau of Gorgoroth, its peak wreathed in smoke and fire. The Mountain casts its shadow across Mordor, a constant sign of the dark power rooted in Sauron’s land.", factions: ['Mordor'], topPlayers: [], screenshots: [], history: [] },
   { name: 'Pinnath Gelin', x: 735, y: 1000, owner: 'gondor', eventDate: 'To Be Announced', lore: "The Green Hills of Pinnath Gelin lie in one of Gondor’s quieter western fiefs, far from the great walls and busy roads of the east. Their ridges and valleys offer good grazing and scattered settlements, but even these distant lands cannot ignore the growing danger to the realm.", factions: ['Gondor'], topPlayers: [], screenshots: [], history: [] },
@@ -6644,7 +6661,7 @@ const locations = [
   { name: 'Khand', x: 1702, y: 1150, owner: 'mordor', eventDate: 'To Be Announced', lore: "Khand is a dry land of open plains and hard travel, home to the Variags. Little is known of their customs in the West, but their warriors have marched beside Sauron’s allies before, and their banners are once again a threat to the Free Peoples.", factions: ['Mordor'], topPlayers: [], screenshots: [], history: [] }
 ];
 
-const campaignDataStorageKey = 'fi2_campaign_locations_v2';
+const campaignDataStorageKey = 'fi2_campaign_locations_v3';
 try {
   const savedCampaignData = JSON.parse(localStorage.getItem(campaignDataStorageKey) || 'null');
   if (Array.isArray(savedCampaignData) && savedCampaignData.length) locations.splice(0, locations.length, ...savedCampaignData);
@@ -6743,8 +6760,8 @@ const defaultOutcomeEffects = {
   'Linhir': { lossEffect: "All Blackroot Vale units become unavailable" },
   'Argonath': { lossEffect: "All Númenórean units become unavailable" },
   'Amon Hen': { lossEffect: "All Dúnedain Ranger units become unavailable" },
-  'Osgiliath': { lossEffect: "All Ithilien Ranger units become unavailable\nThe road to Minas Tirith opens" },
-  'Minas Tirith': { lossEffect: "All elite Gondor and Lossarnach units become unavailable\nMordor gains a route into western Gondor\nCampaign Luck is reduced" }
+  'Osgiliath': { captureEffect: "All Ithilien Ranger units become available again", lossEffect: "All Ithilien Ranger units become unavailable\nThe road to Minas Tirith opens" },
+  'Minas Tirith': { captureEffect: "All elite Gondor and Lossarnach units become available again\nDenethor becomes available again", lossEffect: "All elite Gondor and Lossarnach units become unavailable\nMordor gains a route into western Gondor\nCampaign Luck is reduced" }
 };
 let outcomeEffectsReset = false;
 try { outcomeEffectsReset = !!localStorage.getItem('fi2_outcome_effects_v2'); } catch (e) {}
@@ -6892,6 +6909,24 @@ if (!outcomeEffectsV7Migrated) {
     localStorage.setItem('fi2_outcome_effects_v7', '1');
   } catch (e) {}
 }
+let osgiliathMinasReclaimEffectsV1Migrated = false;
+try { osgiliathMinasReclaimEffectsV1Migrated = !!localStorage.getItem('fi2_osgiliath_minas_reclaim_effects_v1'); } catch (e) {}
+if (!osgiliathMinasReclaimEffectsV1Migrated) {
+  const reclaimEffects = {
+    'Osgiliath': "All Ithilien Ranger units become available again",
+    'Minas Tirith': "All elite Gondor and Lossarnach units become available again\nDenethor becomes available again"
+  };
+  locations.forEach(loc => {
+    if (Object.prototype.hasOwnProperty.call(reclaimEffects, loc.name)) {
+      loc.captureEffect = reclaimEffects[loc.name];
+    }
+  });
+  try {
+    localStorage.setItem(campaignDataStorageKey, JSON.stringify(locations));
+    localStorage.setItem('fi2_osgiliath_minas_reclaim_effects_v1', '1');
+  } catch (e) {}
+}
+
 try {
   if (!localStorage.getItem('fi2_marker_positions_v3')) {
     const markerPositionFixes = { 'Grey Havens': { x: 248, y: 659 }, 'Forodwaith': { x: 640, y: 74 } };
@@ -7021,6 +7056,32 @@ if (osgiliathEvent && osgiliathEvent.eventAbout !== "The Shadow of Mordor has lo
   try { localStorage.setItem(campaignDataStorageKey, JSON.stringify(locations)); }
   catch (e) { console.warn('Could not save the Osgiliath event description.', e); }
 }
+let campaignHistoryPunctuationV1Migrated = false;
+try { campaignHistoryPunctuationV1Migrated = !!localStorage.getItem('fi2_campaign_history_punctuation_v1'); } catch (e) {}
+if (!campaignHistoryPunctuationV1Migrated) {
+  locations.forEach(loc => {
+    (loc.history || []).forEach(entry => {
+      if (typeof entry.description === 'string') entry.description = entry.description.replace(/[—–]/g, '-');
+    });
+  });
+  try {
+    localStorage.setItem(campaignDataStorageKey, JSON.stringify(locations));
+    localStorage.setItem('fi2_campaign_history_punctuation_v1', '1');
+  } catch (e) {}
+}
+
+const mirkwoodEventLocation = locations.find(loc => loc.name === 'Mirkwood');
+if (mirkwoodEventLocation && typeof mirkwoodEventLocation.eventAbout === 'string') {
+  const cleanedMirkwoodAbout = mirkwoodEventLocation.eventAbout
+    .replace(/\s*Beneath the canopy of leaves, the Elves of Mirkwood make their stand against the encroaching darkness\./g, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+  if (cleanedMirkwoodAbout !== mirkwoodEventLocation.eventAbout) {
+    mirkwoodEventLocation.eventAbout = cleanedMirkwoodAbout;
+    try { localStorage.setItem(campaignDataStorageKey, JSON.stringify(locations)); } catch (e) {}
+  }
+}
+
 function previewSlug(name) {
   return String(name || '')
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -7413,7 +7474,7 @@ if (copyCoordsBtn && coordOutput) {
   });
 }
 
-const eventTargetDate = new Date('2026-12-27T18:00:00.000Z');
+const eventTargetDate = new Date('2027-01-03T18:00:00.000Z');
 const userTimeZone = 'Europe/Warsaw';
 
 function getPart(parts, type) {
@@ -7648,23 +7709,23 @@ function migrateShopPerkCopy() {
     },
     'Guaranteed Armor': {
       title: 'Troop Upgrades',
-      text: 'Improves our guaranteed armor tier, unlocks additional units for in-game use, strengthens allied bots’ equipment, and increases their numbers'
+      text: 'Improves our guaranteed armor tier, unlocks additional units and champions for in-game use, strengthens allied bots’ equipment, and increases their numbers'
     },
     'Military Logistics': {
       title: 'Troop Upgrades',
-      text: 'Improves our guaranteed armor tier, unlocks additional units for in-game use, strengthens allied bots’ equipment, and increases their numbers'
+      text: 'Improves our guaranteed armor tier, unlocks additional units and champions for in-game use, strengthens allied bots’ equipment, and increases their numbers'
     },
     'Battle Readiness': {
       title: 'Troop Upgrades',
-      text: 'Improves our guaranteed armor tier, unlocks additional units for in-game use, strengthens allied bots’ equipment, and increases their numbers'
+      text: 'Improves our guaranteed armor tier, unlocks additional units and champions for in-game use, strengthens allied bots’ equipment, and increases their numbers'
     },
     'Mobilization': {
       title: 'Troop Upgrades',
-      text: 'Improves our guaranteed armor tier, unlocks additional units for in-game use, strengthens allied bots’ equipment, and increases their numbers'
+      text: 'Improves our guaranteed armor tier, unlocks additional units and champions for in-game use, strengthens allied bots’ equipment, and increases their numbers'
     },
     'Troop Upgrades': {
       title: 'Troop Upgrades',
-      text: 'Improves our guaranteed armor tier, unlocks additional units for in-game use, strengthens allied bots’ equipment, and increases their numbers'
+      text: 'Improves our guaranteed armor tier, unlocks additional units and champions for in-game use, strengthens allied bots’ equipment, and increases their numbers'
     },
     'Melee Weapon Quality': {
       title: 'Melee Weapon Upgrades',
@@ -7896,47 +7957,81 @@ function renderGlobalCampaignHistory() {
 renderGlobalCampaignHistory();
 
 const eventScoreboardData = [
+  { name: 'lowly_peasant', kills: 119, topPoints: 0, wins: 0 },
+  { name: 'Ret', kills: 248, topPoints: 4, wins: 0 },
+  { name: 'Elcondor', kills: 476, topPoints: 42, wins: 0 },
+  { name: 'A_Toxic_Shroom', kills: 46, topPoints: 0, wins: 0 },
+  { name: 'Barazinbar', kills: 92, topPoints: 0, wins: 0 },
+  { name: 'OlegTonight', kills: 5, topPoints: 0, wins: 0 },
+  { name: 'Abu', kills: 55, topPoints: 0, wins: 0 },
+  { name: 'Emyr', kills: 11, topPoints: 0, wins: 0 },
+  { name: 'Melodia-Patty', kills: 7, topPoints: 0, wins: 0 },
+  { name: 'Sails', kills: 368, topPoints: 10, wins: 0 },
+  { name: '4e_Huss_Thorny', kills: 132, topPoints: 0, wins: 0 },
+  { name: 'Ciniod', kills: 0, topPoints: 0, wins: 0 },
+  { name: 'Capy-baron', kills: 165, topPoints: 0, wins: 0 },
+  { name: 'Muromec', kills: 88, topPoints: 0, wins: 0 },
+  { name: 'Potttasse', kills: 164, topPoints: 0, wins: 0 },
+  { name: 'Badim', kills: 7, topPoints: 0, wins: 0 },
+  { name: 'Gandalf_the_Gay', kills: 279, topPoints: 9, wins: 0 },
+  { name: 'Lord_of_the_Bread', kills: 0, topPoints: 0, wins: 0 },
+  { name: 'Ser', kills: 32, topPoints: 0, wins: 0 },
+  { name: 'Phoenician', kills: 276, topPoints: 5, wins: 0 },
+  { name: 'Tamarix', kills: 108, topPoints: 0, wins: 0 },
+  { name: 'Inter_Racial', kills: 66, topPoints: 0, wins: 0 },
+  { name: 'The_End', kills: 320, topPoints: 12, wins: 0 },
+  { name: '92nd_Fus_John_P_Bert', kills: 38, topPoints: 0, wins: 0 },
+  { name: 'Doctor_Linkice', kills: 116, topPoints: 0, wins: 0 },
+  { name: 'nezez', kills: 0, topPoints: 0, wins: 0 },
+  { name: 'Goy', kills: 454, topPoints: 40, wins: 0 },
+  { name: '92nd_Mrksm_Varana', kills: 91, topPoints: 0, wins: 0 },
+  { name: 'KH_Manos', kills: 242, topPoints: 0, wins: 0 },
+  { name: 'invisussum', kills: 448, topPoints: 32, wins: 0 },
+  { name: '[-]', kills: 0, topPoints: 0, wins: 0 },
+  { name: 'Doublepoint', kills: 16, topPoints: 0, wins: 0 },
+  { name: 'Lyria', kills: 41, topPoints: 0, wins: 0 },
+  { name: 'john3', kills: 58, topPoints: 0, wins: 0 },
+  { name: '92nd_Mrksm_XGamer', kills: 131, topPoints: 0, wins: 0 },
+  { name: 'coole', kills: 270, topPoints: 0, wins: 0 },
+  { name: 'Legate_Lothus', kills: 0, topPoints: 0, wins: 0 },
+  { name: '92nd_Lt_easan_kabira_Iighun', kills: 113, topPoints: 0, wins: 0 },
+  { name: 'Legal_Alien', kills: 162, topPoints: 0, wins: 0 },
+  { name: 'Ingvar', kills: 296, topPoints: 0, wins: 0 },
+  { name: 'mouse', kills: 7, topPoints: 0, wins: 0 },
+  { name: 'King_Alexander_the_Great', kills: 43, topPoints: 0, wins: 0 },
+  { name: '[L-G]Preobraz_Aleksandr_mUnt', kills: 9, topPoints: 0, wins: 0 },
+  { name: 'HELIOS', kills: 298, topPoints: 12, wins: 0 },
+  { name: 'Wolololo_High_Priest', kills: 187, topPoints: 0, wins: 0 },
+  { name: 'Rubuss', kills: 523, topPoints: 59, wins: 0 },
+  { name: 'Gaurhiril', kills: 89, topPoints: 0, wins: 0 },
+  { name: 'Carpincho', kills: 6, topPoints: 0, wins: 0 },
+  { name: 'Frak', kills: 19, topPoints: 0, wins: 0 },
+  { name: '92nd_Rct_Turan', kills: 1, topPoints: 0, wins: 0 },
+  { name: 'Oiiman', kills: 208, topPoints: 0, wins: 0 },
+  { name: 'Clara', kills: 94, topPoints: 0, wins: 0 },
+  { name: 'Humbaba', kills: 131, topPoints: 0, wins: 0 },
+  { name: 'MyNameIsJeff', kills: 0, topPoints: 0, wins: 0 },
+  { name: 'Green-Goblin', kills: 86, topPoints: 0, wins: 0 }
 ];
-const eventScoreboardPreviewCount = 5;
-let eventScoreboardExpanded = false;
 
 function renderEventScoreboard() {
   const target = document.getElementById('eventScoreboardTable');
   if (!target) return;
-  const moreWrap = document.getElementById('eventScoreboardMore');
-  const allRows = Array.isArray(eventScoreboardData) ? eventScoreboardData : [];
-  const rows = eventScoreboardExpanded ? allRows : allRows.slice(0, eventScoreboardPreviewCount);
-  const value = (player, key) => {
-    const v = player?.[key];
-    return v === undefined || v === null || v === '' ? '-' : escapeHtml(v);
-  };
+  const summary = document.getElementById('scoreboardDropdownSummary');
+  const rows = eventScoreboardData.filter(player => player.kills > 0).sort((a, b) =>
+    b.topPoints - a.topPoints || b.kills - a.kills || a.name.localeCompare(b.name)
+  );
+  if (summary) summary.textContent = `Statistics - ${rows.length} players`;
   target.innerHTML = `
     <table class="scoreboard-table">
-      <thead><tr><th>Player</th><th>Score</th><th>Kills</th><th>Deaths</th><th>Top Points</th><th>Waves</th><th>Wins</th></tr></thead>
-      <tbody>${rows.length ? rows.map(player => `<tr>
-        <td class="scoreboard-player">${escapeHtml(player?.name ?? player?.player ?? 'Unknown')}</td>
-        <td>${value(player, 'score')}</td>
-        <td>${value(player, 'kills')}</td>
-        <td>${value(player, 'deaths')}</td>
-        <td>${value(player, 'topPoints') !== '-' ? value(player, 'topPoints') : (value(player, 'top_points') !== '-' ? value(player, 'top_points') : value(player, 'top points'))}</td>
-        <td>${value(player, 'waves')}</td>
-        <td>${value(player, 'wins')}</td>
-      </tr>`).join('') : '<tr><td class="scoreboard-empty" colspan="7">The first events are coming soon!</td></tr>'}</tbody>
+      <thead><tr><th>Player</th><th>Kills</th><th>Top Points</th><th>Wins</th></tr></thead>
+      <tbody>${rows.map(player => `<tr>
+        <td class="scoreboard-player">${escapeHtml(player.name)}</td>
+        <td>${player.kills}</td>
+        <td>${player.topPoints}</td>
+        <td>${player.wins}</td>
+      </tr>`).join('')}</tbody>
     </table>`;
-  if (!moreWrap) return;
-  if (allRows.length > eventScoreboardPreviewCount) {
-    moreWrap.innerHTML = `<button class="history-more-btn" id="scoreboardMoreBtn" type="button" aria-expanded="${eventScoreboardExpanded}">${eventScoreboardExpanded ? 'Show Less' : 'Show More'}</button>`;
-    const moreBtn = document.getElementById('scoreboardMoreBtn');
-    if (moreBtn) {
-      moreBtn.addEventListener('click', () => {
-        eventScoreboardExpanded = !eventScoreboardExpanded;
-        renderEventScoreboard();
-      });
-    }
-  } else {
-    eventScoreboardExpanded = false;
-    moreWrap.innerHTML = '';
-  }
 }
 renderEventScoreboard();
 
