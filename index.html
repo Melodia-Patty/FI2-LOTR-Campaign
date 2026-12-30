@@ -6051,7 +6051,7 @@
       <span class="upgrade-stat-icon">🪙</span>
       <div class="upgrade-stat-text">
         <div class="upgrade-stat-label">Campaign Coins<span class="stat-info" tabindex="0" data-tip="Campaign Coins allow the team to purchase upgrades for future events">ⓘ</span></div>
-        <div class="upgrade-stat-value" contenteditable="false">10,051</div>
+        <div class="upgrade-stat-value" contenteditable="false">20,812</div>
       </div>
     </div>
     <div class="upgrade-stat is-reinforce">
@@ -6157,7 +6157,6 @@
   </div>
   <details class="scoreboard-dropdown">
     <summary class="scoreboard-dropdown-summary" id="scoreboardDropdownSummary">Player Statistics</summary>
-    <div class="scoreboard-note">Stats from the Osgiliath map</div>
     <div id="eventScoreboardTable" class="scoreboard-scroll" aria-live="polite"></div>
   </details>
   <details class="campaign-history-wrap" id="campaignHistoryPanel">
@@ -6758,7 +6757,7 @@ const defaultOutcomeEffects = {
   'Pinnath Gelin': { lossEffect: "Pinnath Gelin units become unavailable" },
   'Tarnost': { lossEffect: "All Lamedon units become unavailable" },
   'Linhir': { lossEffect: "All Blackroot Vale units become unavailable" },
-  'Argonath': { lossEffect: "All Númenórean units become unavailable" },
+  'Argonath': { lossEffect: "All Númenórean units become unavailable again" },
   'Amon Hen': { lossEffect: "All Dúnedain Ranger units become unavailable" },
   'Osgiliath': { captureEffect: "All Ithilien Ranger units become available again", lossEffect: "All Ithilien Ranger units become unavailable\nThe road to Minas Tirith opens" },
   'Minas Tirith': { captureEffect: "All elite Gondor and Lossarnach units become available again\nDenethor becomes available again", lossEffect: "All elite Gondor and Lossarnach units become unavailable\nMordor gains a route into western Gondor\nCampaign Luck is reduced" }
@@ -7080,6 +7079,51 @@ if (mirkwoodEventLocation && typeof mirkwoodEventLocation.eventAbout === 'string
     mirkwoodEventLocation.eventAbout = cleanedMirkwoodAbout;
     try { localStorage.setItem(campaignDataStorageKey, JSON.stringify(locations)); } catch (e) {}
   }
+}
+
+let argonathNindalfCampaignV1Migrated = false;
+try { argonathNindalfCampaignV1Migrated = !!localStorage.getItem('fi2_argonath_nindalf_campaign_v1'); } catch (e) {}
+if (!argonathNindalfCampaignV1Migrated) {
+  const campaignHistoryUpdates = {
+    'Argonath': {
+      owner: 'mordor',
+      factions: ['Mordor'],
+      lossEffect: 'All Númenórean units become unavailable again',
+      historyEntry: {
+        date: '30 December 2026',
+        title: 'The Fall of the Gates of Argonath',
+        result: 'Wave 33',
+        description: 'We chose to hold our position at the Gates of Argonath rather than advance into the marshes to meet Mordor. Despite a heroic defence, the descendants of Númenor fell during Wave 33, with only 100 bots remaining.'
+      }
+    },
+    'Nindalf': {
+      owner: 'mordor',
+      factions: ['Mordor'],
+      historyEntry: {
+        date: '30 December 2026',
+        title: 'Mordor Claims Nindalf',
+        result: 'Territory Captured',
+        description: 'Nindalf was left undefended and unclaimed. Mordor seized the territory without resistance.'
+      }
+    }
+  };
+  Object.entries(campaignHistoryUpdates).forEach(([name, update]) => {
+    const location = locations.find(entry => entry.name === name);
+    if (!location) return;
+    location.owner = update.owner;
+    location.factions = update.factions.slice();
+    if (update.lossEffect) location.lossEffect = update.lossEffect;
+    if (!Array.isArray(location.history)) location.history = [];
+    const existingEntry = location.history.find(entry =>
+      entry.date === update.historyEntry.date && entry.title === update.historyEntry.title
+    );
+    if (existingEntry) Object.assign(existingEntry, update.historyEntry);
+    else location.history.push(update.historyEntry);
+  });
+  try {
+    localStorage.setItem(campaignDataStorageKey, JSON.stringify(locations));
+    localStorage.setItem('fi2_argonath_nindalf_campaign_v1', '1');
+  } catch (e) { console.warn('Could not save the Argonath and Nindalf campaign update.', e); }
 }
 
 function previewSlug(name) {
@@ -7961,64 +8005,77 @@ const eventScoreboardData = [
   { name: 'Ret', kills: 248, topPoints: 4, wins: 0 },
   { name: 'Elcondor', kills: 476, topPoints: 42, wins: 0 },
   { name: 'A_Toxic_Shroom', kills: 46, topPoints: 0, wins: 0 },
-  { name: 'Barazinbar', kills: 92, topPoints: 0, wins: 0 },
+  { name: 'Barazinbar', kills: 326, topPoints: 2, wins: 0 },
   { name: 'OlegTonight', kills: 5, topPoints: 0, wins: 0 },
   { name: 'Abu', kills: 55, topPoints: 0, wins: 0 },
   { name: 'Emyr', kills: 11, topPoints: 0, wins: 0 },
-  { name: 'Melodia-Patty', kills: 7, topPoints: 0, wins: 0 },
+  { name: 'Melodia-Patty', kills: 193, topPoints: 0, wins: 0 },
   { name: 'Sails', kills: 368, topPoints: 10, wins: 0 },
-  { name: '4e_Huss_Thorny', kills: 132, topPoints: 0, wins: 0 },
+  { name: '4e_Huss_Thorny', kills: 774, topPoints: 38, wins: 0 },
   { name: 'Ciniod', kills: 0, topPoints: 0, wins: 0 },
-  { name: 'Capy-baron', kills: 165, topPoints: 0, wins: 0 },
+  { name: 'Capy-baron', kills: 502, topPoints: 0, wins: 0 },
   { name: 'Muromec', kills: 88, topPoints: 0, wins: 0 },
-  { name: 'Potttasse', kills: 164, topPoints: 0, wins: 0 },
+  { name: 'Potttasse', kills: 735, topPoints: 20, wins: 0 },
   { name: 'Badim', kills: 7, topPoints: 0, wins: 0 },
   { name: 'Gandalf_the_Gay', kills: 279, topPoints: 9, wins: 0 },
   { name: 'Lord_of_the_Bread', kills: 0, topPoints: 0, wins: 0 },
   { name: 'Ser', kills: 32, topPoints: 0, wins: 0 },
-  { name: 'Phoenician', kills: 276, topPoints: 5, wins: 0 },
-  { name: 'Tamarix', kills: 108, topPoints: 0, wins: 0 },
+  { name: 'Phoenician', kills: 483, topPoints: 31, wins: 0 },
+  { name: 'Tamarix', kills: 171, topPoints: 0, wins: 0 },
   { name: 'Inter_Racial', kills: 66, topPoints: 0, wins: 0 },
   { name: 'The_End', kills: 320, topPoints: 12, wins: 0 },
   { name: '92nd_Fus_John_P_Bert', kills: 38, topPoints: 0, wins: 0 },
   { name: 'Doctor_Linkice', kills: 116, topPoints: 0, wins: 0 },
   { name: 'nezez', kills: 0, topPoints: 0, wins: 0 },
-  { name: 'Goy', kills: 454, topPoints: 40, wins: 0 },
+  { name: 'Goy', kills: 454, topPoints: 68, wins: 0 },
   { name: '92nd_Mrksm_Varana', kills: 91, topPoints: 0, wins: 0 },
   { name: 'KH_Manos', kills: 242, topPoints: 0, wins: 0 },
   { name: 'invisussum', kills: 448, topPoints: 32, wins: 0 },
   { name: '[-]', kills: 0, topPoints: 0, wins: 0 },
   { name: 'Doublepoint', kills: 16, topPoints: 0, wins: 0 },
-  { name: 'Lyria', kills: 41, topPoints: 0, wins: 0 },
+  { name: 'Lyria', kills: 440, topPoints: 0, wins: 0 },
   { name: 'john3', kills: 58, topPoints: 0, wins: 0 },
-  { name: '92nd_Mrksm_XGamer', kills: 131, topPoints: 0, wins: 0 },
-  { name: 'coole', kills: 270, topPoints: 0, wins: 0 },
+  { name: '92nd_Mrksm_XGamer', kills: 186, topPoints: 0, wins: 0 },
+  { name: 'coole', kills: 1194, topPoints: 70, wins: 0 },
   { name: 'Legate_Lothus', kills: 0, topPoints: 0, wins: 0 },
   { name: '92nd_Lt_easan_kabira_Iighun', kills: 113, topPoints: 0, wins: 0 },
   { name: 'Legal_Alien', kills: 162, topPoints: 0, wins: 0 },
-  { name: 'Ingvar', kills: 296, topPoints: 0, wins: 0 },
+  { name: 'Ingvar', kills: 794, topPoints: 4, wins: 0 },
   { name: 'mouse', kills: 7, topPoints: 0, wins: 0 },
-  { name: 'King_Alexander_the_Great', kills: 43, topPoints: 0, wins: 0 },
+  { name: 'King_Alexander_the_Great', kills: 514, topPoints: 6, wins: 0 },
   { name: '[L-G]Preobraz_Aleksandr_mUnt', kills: 9, topPoints: 0, wins: 0 },
-  { name: 'HELIOS', kills: 298, topPoints: 12, wins: 0 },
-  { name: 'Wolololo_High_Priest', kills: 187, topPoints: 0, wins: 0 },
-  { name: 'Rubuss', kills: 523, topPoints: 59, wins: 0 },
-  { name: 'Gaurhiril', kills: 89, topPoints: 0, wins: 0 },
+  { name: 'HELIOS', kills: 790, topPoints: 24, wins: 0 },
+  { name: 'Wolololo_High_Priest', kills: 695, topPoints: 10, wins: 0 },
+  { name: 'Rubuss', kills: 729, topPoints: 73, wins: 0 },
+  { name: 'Gaurhiril', kills: 414, topPoints: 0, wins: 0 },
   { name: 'Carpincho', kills: 6, topPoints: 0, wins: 0 },
   { name: 'Frak', kills: 19, topPoints: 0, wins: 0 },
   { name: '92nd_Rct_Turan', kills: 1, topPoints: 0, wins: 0 },
-  { name: 'Oiiman', kills: 208, topPoints: 0, wins: 0 },
+  { name: 'Oiiman', kills: 208, topPoints: 10, wins: 0 },
   { name: 'Clara', kills: 94, topPoints: 0, wins: 0 },
   { name: 'Humbaba', kills: 131, topPoints: 0, wins: 0 },
   { name: 'MyNameIsJeff', kills: 0, topPoints: 0, wins: 0 },
-  { name: 'Green-Goblin', kills: 86, topPoints: 0, wins: 0 }
+  { name: 'Green-Goblin', kills: 442, topPoints: 0, wins: 0 },
+  { name: 'ARTEA', kills: 0, topPoints: 2, wins: 0 },
+  { name: 'Ademara', kills: 238, topPoints: 0, wins: 0 },
+  { name: 'Aldi', kills: 55, topPoints: 0, wins: 0 },
+  { name: 'Alesha', kills: 553, topPoints: 16, wins: 0 },
+  { name: 'Bartus', kills: 636, topPoints: 38, wins: 0 },
+  { name: 'Blake', kills: 304, topPoints: 0, wins: 0 },
+  { name: 'Gerhard_Blutaxt', kills: 469, topPoints: 2, wins: 0 },
+  { name: 'MrBambo', kills: 152, topPoints: 0, wins: 0 },
+  { name: 'Ozan', kills: 214, topPoints: 0, wins: 0 },
+  { name: 'Sukesa', kills: 185, topPoints: 0, wins: 0 },
+  { name: 'True', kills: 194, topPoints: 0, wins: 0 },
+  { name: 'Turtleturpz', kills: 140, topPoints: 0, wins: 0 },
+  { name: 'Younes', kills: 4, topPoints: 0, wins: 0 }
 ];
 
 function renderEventScoreboard() {
   const target = document.getElementById('eventScoreboardTable');
   if (!target) return;
   const summary = document.getElementById('scoreboardDropdownSummary');
-  const rows = eventScoreboardData.filter(player => player.kills > 0).sort((a, b) =>
+  const rows = eventScoreboardData.filter(player => player.kills > 0 || player.topPoints > 0 || player.wins > 0).sort((a, b) =>
     b.topPoints - a.topPoints || b.kills - a.kills || a.name.localeCompare(b.name)
   );
   if (summary) summary.textContent = `Statistics - ${rows.length} players`;
