@@ -6065,7 +6065,7 @@
       <span class="upgrade-stat-icon">☘</span>
       <div class="upgrade-stat-text">
         <div class="upgrade-stat-label">Luck<span class="stat-info" tabindex="0" data-tip="Luck influences the outcome of RNG events and reduces the bonuses of enemy invasions">ⓘ</span></div>
-        <div class="upgrade-stat-value" contenteditable="false">-10%</div>
+        <div class="upgrade-stat-value" contenteditable="false">-13%</div>
       </div>
     </div>
   </div>
@@ -8076,7 +8076,7 @@ function renderEventScoreboard() {
   if (!target) return;
   const summary = document.getElementById('scoreboardDropdownSummary');
   const rows = eventScoreboardData.filter(player => player.kills > 0 || player.topPoints > 0 || player.wins > 0).sort((a, b) =>
-    b.topPoints - a.topPoints || b.kills - a.kills || a.name.localeCompare(b.name)
+    b.kills - a.kills || b.topPoints - a.topPoints || a.name.localeCompare(b.name)
   );
   if (summary) summary.textContent = `Statistics - ${rows.length} players`;
   target.innerHTML = `
